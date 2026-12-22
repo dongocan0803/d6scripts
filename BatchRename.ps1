@@ -104,6 +104,17 @@ function ConvertTo-PascalCaseNoAccent {
     return ($PascalWords -join "")
 }
 
+# Tách phần số trong số công văn (VD: "125/CV-A06" -> "125", "Số: 05/2026/QĐ-BCA" -> "05").
+# Bỏ qua chữ số dính liền sau chữ cái (VD: "A06"). Trả về "" nếu không có phần số.
+function Get-DocNumberDigits {
+    param ([string]$InputString)
+
+    if ([string]::IsNullOrEmpty($InputString)) { return "" }
+
+    $Str = $InputString.Normalize([System.Text.NormalizationForm]::FormC) -replace '^\s*(số|so)', ''
+    return [regex]::Match($Str, '(?<![\p{L}0-9])[0-9]+').Value
+}
+
 # ==============================================================================
 # BỘ ĐỌC 1: OPENXML (.XLSX / .XLSM) - DÙNG TRÊN WIN 10/11 (.NET 4.5+) KHÔNG CẦN EXCEL
 # ==============================================================================
@@ -338,6 +349,7 @@ try {
     $SttColumn             = if ($Config.SttColumn) { $Config.SttColumn.Trim().ToUpper() } else { "A" }
     $ColumnsToMerge        = @()
     foreach ($col in $Config.ColumnsToMerge) { $ColumnsToMerge += $col.Trim().ToUpper() }
+    $DocNumberColumn       = if ($null -ne $Config.DocNumberColumn) { $Config.DocNumberColumn.Trim().ToUpper() } else { "B" }
     $Separator             = if ($null -ne $Config.Separator) { [string]$Config.Separator } else { "_" }
     $MaxFileNameLength     = if ($Config.MaxFileNameLength) { [int]$Config.MaxFileNameLength } else { 150 }
     $SaveRenameLog         = if ($null -ne $Config.SaveRenameLog) { [bool]$Config.SaveRenameLog } else { $true }
@@ -348,12 +360,13 @@ try {
     }
 
     $SttColIdx = Convert-ExcelColumnToNumber -ColumnLetter $SttColumn
+    $DocNumberColIdx = Convert-ExcelColumnToNumber -ColumnLetter $DocNumberColumn
     $MergeColIndices = @()
     foreach ($colLetter in $ColumnsToMerge) {
         $MergeColIndices += (Convert-ExcelColumnToNumber -ColumnLetter $colLetter)
     }
 
-    Write-Log -Level "INFO" -Message "Cau hinh: Sheet=$SheetIndex | STT=$SttColumn | Ghep=$($ColumnsToMerge -join '+') | MaxLen=$MaxFileNameLength"
+    Write-Log -Level "INFO" -Message "Cau hinh: Sheet=$SheetIndex | STT=$SttColumn | Ghep=$($ColumnsToMerge -join '+') | SoVB=$DocNumberColumn | MaxLen=$MaxFileNameLength"
 
     if (-not (Test-Path $ExcelPath)) {
         throw "File Excel khong ton tai: $ExcelPath"
@@ -407,6 +420,15 @@ try {
             foreach ($colIdx in $MergeColIndices) {
                 $RawVal = if ($RowCells.ContainsKey($colIdx)) { $RowCells[$colIdx] } else { "" }
                 $FormattedVal = ConvertTo-PascalCaseNoAccent -InputString $RawVal
+                if ($colIdx -eq $DocNumberColIdx -and $FormattedVal -ne "") {
+                    $DocNumber = Get-DocNumberDigits -InputString $RawVal
+                    if ($DocNumber -ne "") {
+                        $FormattedVal = $DocNumber
+                    }
+                    else {
+                        Write-Log -Level "WARN" -Message "Dong ${r}: Cot $DocNumberColumn khong co phan so ('$RawVal') -> Giu '$FormattedVal'."
+                    }
+                }
                 if ($FormattedVal -ne "") { $Parts += $FormattedVal }
             }
 
