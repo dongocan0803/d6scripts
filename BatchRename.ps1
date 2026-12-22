@@ -407,7 +407,7 @@ try {
 
     # 2. Nạp bảng tra cứu từ dòng 2
     $LookupTable = @{}
-    $SortedRowNums = $ParsedSheet.Rows.Keys | Where-Object { $_ -ge 2 } | Sort-Object
+    $SortedRowNums = @($ParsedSheet.Rows.Keys | Where-Object { $_ -ge 2 } | Sort-Object)
 
     foreach ($r in $SortedRowNums) {
         $RowCells = $ParsedSheet.Rows[$r]
@@ -457,11 +457,12 @@ try {
     }
 
     # 3. Quét danh sách file và đổi tên
-    $AllFiles = Get-ChildItem -Path $WorkDir | Where-Object {
+    # Bọc @() để kết quả rỗng vẫn là mảng: trên PS 2.0, foreach với $null vẫn chạy 1 vòng
+    $AllFiles = @(Get-ChildItem -Path $WorkDir | Where-Object {
         -not $_.PSIsContainer -and
         $_.FullName -ne $ExcelPath -and
         $_.Name -notlike "rename_log_*.csv"
-    }
+    })
 
     $MatchedFiles = @()
     foreach ($f in $AllFiles) {
@@ -473,9 +474,9 @@ try {
         }
     }
 
-    $MatchedFiles = $MatchedFiles | Sort-Object {
+    $MatchedFiles = @($MatchedFiles | Sort-Object {
         if ($_.BaseName -match '^.+_(\d{3})$') { [int]$Matches[1] }
-    }
+    })
 
     Write-Log -Level "INFO" -Message "Tim thay $($MatchedFiles.Count) file khop dinh dang pageNumber (001-999)."
 
