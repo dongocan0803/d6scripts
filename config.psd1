@@ -2,6 +2,7 @@
     SheetIndex        = 1
     SttColumn         = "A"
     ColumnsToMerge    = @("C", "E", "B", "D", "F")
+    DocNumberColumn   = "B"
     Separator         = "_"
     MaxFileNameLength = 120
     SaveRenameLog     = $true

@@ -46,6 +46,9 @@
      + SheetIndex        : Số thứ tự Sheet trong Excel (mặc định: 1).
      + SttColumn         : Cột chứa số thứ tự (mặc định: "A").
      + ColumnsToMerge    : Các cột ghép thành tên file (VD: @("B", "F", "G")).
+     + DocNumberColumn   : Cột số công văn, chỉ lấy phần số khi ghép tên
+                           (VD: 125/CV-A06 -> 125). Mặc định: "B", để ""
+                           nếu không muốn tách.
      + MaxFileNameLength : Độ dài tối đa của tên file (mặc định: 120).
      + DocTypes          : Danh sách loại văn bản hiện trong Submenu.
    - Sau khi sửa "config.psd1", nhớ chạy lại "Install.bat" nếu có thay đổi
