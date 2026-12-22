@@ -1,0 +1,50 @@
+﻿[2026-12-01 16:46:58] [INFO] === BAT DAU DOI TEN HANG LOAT (UNIVERSAL WIN 7 / WIN 10 / WIN 11) ===
+[2026-12-01 16:46:58] [INFO] File muc luc: 'C:\Users\VB02\Desktop\New Microsoft Excel Worksheet.xlsx' | PS Version: 2.0
+[2026-12-01 16:46:58] [INFO] Cau hinh: Sheet=1 | STT=A | Ghep=B+C+D+E+F | MaxLen=120
+[2026-12-01 16:46:58] [WARN] May chua co .NET 4.5+ (System.IO.Compression), tu dong chuyen sang bo doc OLEDB...
+[2026-12-01 16:46:58] [INFO] Ket noi Excel qua OLEDB Provider: Microsoft.ACE.OLEDB.12.0
+[2026-12-01 16:46:58] [INFO] Da doc Sheet 'Sheet1' - Tong so dong: 26
+[2026-12-01 16:46:59] [INFO] Da nap 25 ban ghi hop le tu Excel.
+[2026-12-01 16:46:59] [SKIP] File '123456aA@' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File '2. Mẫu khai lý lịch cán bộ - Đinh Trần Mạnh Hà.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File '2. Phòng 4.XLS' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File '27. HD_DUA06_646_22092026_Huongdantongketcongtacnam2026.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File '5. Báo cáo kết quả thực hiện nhiệm vụ theo chỉ đạo của BTV Đảng ủy CATW.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Bai thi Bua liem vang - V2.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'BAO CAO TONG KẾT NAM 2025.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'BCDX sửa xe ô tô 80B-046.30  01. 10. 2026.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'BC_CB6_345_01122026_MauDd02BCAX012025DinhHuuThang.DOC' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Bia - Bua liem vang.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Bài dự thi Búa Liềm Vàng_END.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Báo cáo năm - Shortcut.lnk' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'CaptureOnTouch V4 Pro.lnk' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'CỤC XNC.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'D6_BC Tong ket phong trao thi dua Vi ANTQ nam 2026.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Hảo.lnk' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'KĐCN 2026 - Nguyễn Đình Đức.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'KĐCN 2026 - ĐOÀN BÌNH DƯƠNG .doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'KĐCN 2026 -ĐỖ NGỌC ANH.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Lê Văn Đạt -- Phụ lục I, II Tiêu chí xét duyệt đối tượng mua, thuê mua, thuê nhà ở cho lực lượng vũ trang CAND.xlsx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Mang nuoc ngoai Roaming den 17h 22-9 (1).xlsx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Mo ta Vi tri viec lam -08. 09. 2026.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Muc luc.xlsx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'MustangKiller.exe' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Mẫu 01 - bc Tk pttd 2026 .docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'MẪU- Các Đội BC đề nghị bổ nhiệm các ngạch chức danh đợt II năm 2026.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Nhận xét, đánh giá của Cấp ủy.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'phụ lục II - Copy.xlsx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'phụ lục II.xlsx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'số liệu đang  9 tháng , thang 9.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Số liệu Đảng tháng 6 và 6 tháng đầu năm 2026.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'TEMP.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'TH Số lượt cb tham gia KHCT.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Theo dõi Danh mục chỉ tiêu giao năm 2026 Đội 6.xlsx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'thống kê sân bay.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'thống kê truy nã.xlsx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'UniKeyNT - Shortcut.lnk' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'vb.lnk' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Đánh giá, nhận xét cán bộ chuyển công tác - Duy.doc' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'đảng.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [SKIP] File 'Đề nghị 30 năm tuổi đảng.docx' khong khop dinh dang '<Ten>_<3 chu so>' -> Bo qua.
+[2026-12-01 16:46:59] [INFO] Tim thay  file khop dinh dang pageNumber (001-999).
+[2026-12-01 16:46:59] [ERROR] LOI HE THONG: Cannot index into a null array.

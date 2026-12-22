@@ -1,0 +1,57 @@
+========================================================================
+       HƯỚNG DẪN SỬ DỤNG CÔNG CỤ ĐỔI TÊN FILE & VĂN BẢN TỰ ĐỘNG
+                (Hỗ trợ Windows 7 / 10 / 11 - Không cần Excel)
+========================================================================
+
+1. CÀI ĐẶT & GỠ BỎ MENU CHUỘT PHẢI
+   - Cài đặt: Nhấp đúp file "Install.bat" để nạp menu chuột phải vào Windows.
+     (Nếu di chuyển thư mục sang vị trí khác hoặc sửa file config.psd1,
+     chỉ cần nhấp đúp chạy lại "Install.bat" để cập nhật).
+   - Gỡ bỏ: Nhấp đúp file "Uninstall.bat" và xác nhận (Y) để xóa sạch menu.
+   - Lưu ý trên Windows 11: Chuột phải vào file -> chọn "Show more options"
+     (hoặc nhấn tổ hợp phím Shift + Chuột phải) để thấy đầy đủ menu.
+
+2. ĐỔI TÊN HÀNG LOẠT THEO MỤC LỤC EXCEL
+   - Chuẩn bị:
+     + Đặt file mục lục Excel (.xlsx, .xlsm hoặc .xls) cùng thư mục với
+       các file cần đổi tên.
+     + Tên file cần đổi phải có 3 chữ số STT ở cuối (VD: FileScan_001.pdf,
+       TaiLieu_015.docx) khớp với cột STT trong bảng Excel.
+   - Thực hiện:
+     + Chuột phải vào file Excel mục lục -> chọn "Đổi tên hàng loạt".
+     + Tool tự ghép các cột đã cấu hình thành tên dạng PascalCase không dấu.
+     + File đối chiếu "rename_log_YYYYMMDD_HHMMSS.csv" được lưu ngay tại
+       thư mục dữ liệu để phục vụ hoàn tác khi cần.
+
+3. HOÀN TÁC ĐỔI TÊN (ROLLBACK)
+   - Khi cần khôi phục tên gốc của một đợt đổi tên hàng loạt:
+     + Chuột phải trực tiếp vào file "rename_log_YYYYMMDD_HHMMSS.csv"
+       trong thư mục dữ liệu -> chọn "Hoàn tác đổi tên (Rollback)".
+     + Kiểm tra danh sách xem trước -> gõ Y và nhấn Enter để khôi phục.
+
+4. ĐỔI TÊN TỪNG FILE ĐƠN LẺ
+   - Thực hiện:
+     + Chuột phải vào 1 file bất kỳ -> trỏ vào "Đổi tên văn bản" -> chọn
+       loại văn bản (CV, KH, BC, CTr, TB, QD, TTr...).
+   - Nhập thông tin theo thứ tự trên cửa sổ hiện ra:
+     1) Tên văn bản     : Nhập tiếng Việt có dấu/không dấu (Nhấn Enter để
+                          giữ nguyên tên file hiện thời).
+     2) Số văn bản      : Bắt buộc nhập (VD: 125/CV-A06).
+     3) Ngày văn bản    : Nhập 8 số ddMMyyyy (Nhấn Enter lấy ngày hôm nay).
+     4) Đơn vị phát hành: Bắt buộc nhập (VD: Cục A06).
+   - Kết quả định dạng: <LoaiVB>_<dvphVB>_<soVB>_<ddMMyyyy>_<TenVB>.<ext>
+
+5. TÙY CHỈNH CẤU HÌNH (FILE config.psd1)
+   - Mở file "config.psd1" bằng Notepad để chỉnh sửa:
+     + SheetIndex        : Số thứ tự Sheet trong Excel (mặc định: 1).
+     + SttColumn         : Cột chứa số thứ tự (mặc định: "A").
+     + ColumnsToMerge    : Các cột ghép thành tên file (VD: @("B", "F", "G")).
+     + MaxFileNameLength : Độ dài tối đa của tên file (mặc định: 120).
+     + DocTypes          : Danh sách loại văn bản hiện trong Submenu.
+   - Sau khi sửa "config.psd1", nhớ chạy lại "Install.bat" nếu có thay đổi
+     danh sách "DocTypes".
+
+6. NHẬT KÝ KIỂM TRA LỖI
+   - Toàn bộ nhật ký chạy chi tiết của đổi tên hàng loạt được lưu trong
+     thư mục con "Logs\" nằm cùng cấp với bộ script.
+========================================================================

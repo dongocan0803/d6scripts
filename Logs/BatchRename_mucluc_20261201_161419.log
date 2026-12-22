@@ -1,0 +1,14 @@
+﻿[2026-12-01 16:14:19] [INFO] === BAT DAU DOI TEN HANG LOAT (UNIVERSAL WIN 7 / WIN 10 / WIN 11) ===
+[2026-12-01 16:14:19] [INFO] File muc luc: 'D:\CÁ NHÂN\ADN\test-rename\mucluc.xlsx' | PS Version: 2.0
+[2026-12-01 16:14:19] [INFO] Cau hinh: Sheet=1 | STT=A | Ghep=B+C+D+E+F | MaxLen=120
+[2026-12-01 16:14:19] [WARN] May chua co .NET 4.5+ (System.IO.Compression), tu dong chuyen sang bo doc OLEDB...
+[2026-12-01 16:14:19] [INFO] Ket noi Excel qua OLEDB Provider: Microsoft.ACE.OLEDB.12.0
+[2026-12-01 16:14:19] [INFO] Da doc Sheet 'Sheet1' - Tong so dong: 5
+[2026-12-01 16:14:19] [INFO] Da nap 4 ban ghi hop le tu Excel.
+[2026-12-01 16:14:19] [INFO] Tim thay 4 file khop dinh dang pageNumber (001-999).
+[2026-12-01 16:14:19] [OK] 'file_001.txt'  -->  'CV_CB6_2221_25102026_VVGiDo.txt'
+[2026-12-01 16:14:19] [OK] 'file_002.txt'  -->  'KH_Doi6_2222_18022026_TraLoiMau.txt'
+[2026-12-01 16:14:19] [OK] 'file_003.txt'  -->  'KH_Doi6_2222_18022026_TraLoiMau_1.txt'
+[2026-12-01 16:14:19] [OK] 'file_004.txt'  -->  'CTr_Phong4_2224_22122026_KQTrienKai.txt'
+[2026-12-01 16:14:19] [INFO] Da xuat file doi chieu tai thu muc du lieu: D:\CÁ NHÂN\ADN\test-rename\rename_log_20261201_161419.csv
+[2026-12-01 16:14:19] [INFO] === KET THUC | Thanh cong: 4 | Bo qua: 0 | Loi: 0 ===
