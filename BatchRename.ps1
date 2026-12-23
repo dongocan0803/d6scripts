@@ -346,6 +346,7 @@ try {
     $Config = Invoke-Expression $ConfigText
 
     $SheetIndex            = if ($Config.SheetIndex) { [int]$Config.SheetIndex } else { 1 }
+    $HeaderRows            = if ($null -ne $Config.HeaderRows) { [int]$Config.HeaderRows } else { 2 }
     $SttColumn             = if ($Config.SttColumn) { $Config.SttColumn.Trim().ToUpper() } else { "A" }
     $ColumnsToMerge        = @()
     foreach ($col in $Config.ColumnsToMerge) { $ColumnsToMerge += $col.Trim().ToUpper() }
@@ -366,7 +367,7 @@ try {
         $MergeColIndices += (Convert-ExcelColumnToNumber -ColumnLetter $colLetter)
     }
 
-    Write-Log -Level "INFO" -Message "Cau hinh: Sheet=$SheetIndex | STT=$SttColumn | Ghep=$($ColumnsToMerge -join '+') | SoVB=$DocNumberColumn | MaxLen=$MaxFileNameLength"
+    Write-Log -Level "INFO" -Message "Cau hinh: Sheet=$SheetIndex | BoTieuDe=$HeaderRows dong | STT=$SttColumn | Ghep=$($ColumnsToMerge -join '+') | SoVB=$DocNumberColumn | MaxLen=$MaxFileNameLength"
 
     if (-not (Test-Path $ExcelPath)) {
         throw "File Excel khong ton tai: $ExcelPath"
@@ -405,9 +406,9 @@ try {
 
     Write-Log -Level "INFO" -Message "Da doc Sheet '$($ParsedSheet.SheetName)' - Tong so dong: $($ParsedSheet.Rows.Count)"
 
-    # 2. Nạp bảng tra cứu từ dòng 2
+    # 2. Nạp bảng tra cứu, bỏ qua các dòng tiêu đề ở đầu sheet
     $LookupTable = @{}
-    $SortedRowNums = @($ParsedSheet.Rows.Keys | Where-Object { $_ -ge 2 } | Sort-Object)
+    $SortedRowNums = @($ParsedSheet.Rows.Keys | Where-Object { $_ -gt $HeaderRows } | Sort-Object)
 
     foreach ($r in $SortedRowNums) {
         $RowCells = $ParsedSheet.Rows[$r]

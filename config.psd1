@@ -1,5 +1,6 @@
 ﻿@{
     SheetIndex        = 1
+    HeaderRows        = 2
     SttColumn         = "A"
     ColumnsToMerge    = @("C", "E", "B", "D", "F")
     DocNumberColumn   = "B"

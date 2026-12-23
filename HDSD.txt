@@ -44,6 +44,8 @@
 5. TÙY CHỈNH CẤU HÌNH (FILE config.psd1)
    - Mở file "config.psd1" bằng Notepad để chỉnh sửa:
      + SheetIndex        : Số thứ tự Sheet trong Excel (mặc định: 1).
+     + HeaderRows        : Số dòng tiêu đề ở đầu Sheet cần bỏ qua (mặc định: 2,
+                           dữ liệu bắt đầu từ dòng 3).
      + SttColumn         : Cột chứa số thứ tự (mặc định: "A").
      + ColumnsToMerge    : Các cột ghép thành tên file (VD: @("B", "F", "G")).
      + DocNumberColumn   : Cột số công văn, chỉ lấy phần số khi ghép tên
