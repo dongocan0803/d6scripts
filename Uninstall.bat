@@ -35,6 +35,10 @@ reg delete "HKCU\Software\Classes\Excel.Sheet.12\shell\BatchRenameRollback" /f >
 :: 3. Xoa toan bo cay Submenu Doi ten van ban (SingleDocRename)
 reg delete "HKCU\Software\Classes\*\shell\SingleDocRename" /f >nul 2>&1
 
+:: 4. Xoa menu Chuyen bang Word sang Excel
+reg delete "HKCU\Software\Classes\SystemFileAssociations\.docx\shell\WordTableToExcel" /f >nul 2>&1
+reg delete "HKCU\Software\Classes\SystemFileAssociations\.docm\shell\WordTableToExcel" /f >nul 2>&1
+
 echo.
 echo [OK] Da go bo sach se toan bo menu chuot phai khoi Windows!
 echo (Luu y: Cac file script trong thu muc nay van duoc giu nguyen neu ban muon cai lai sau).
