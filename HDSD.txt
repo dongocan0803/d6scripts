@@ -59,4 +59,17 @@
 6. NHẬT KÝ KIỂM TRA LỖI
    - Toàn bộ nhật ký chạy chi tiết của đổi tên hàng loạt được lưu trong
      thư mục con "Logs\" nằm cùng cấp với bộ script.
+
+7. CHUYỂN BẢNG WORD SANG EXCEL
+   - Thực hiện: Chuột phải vào file Word (.docx, .docm) -> chọn
+     "Chuyển bảng sang Excel". File Excel cùng tên được tạo ngay trong
+     thư mục đó (nếu đã có file trùng tên thì thêm _1, _2...).
+   - Kết quả:
+     + Mỗi ô Word nằm trong đúng một ô Excel; dấu Enter và Shift+Enter
+       trong ô được thay bằng dấu cách.
+     + Mỗi bảng thành một Sheet: Bang01, Bang02... theo thứ tự trong Word.
+     + Số thứ tự đánh tự động trong Word được giữ lại. Ô gộp vẫn là ô gộp.
+   - File .doc đời cũ: mở bằng Word, Save As sang .docx rồi chạy lại.
+   - Nếu dùng file này làm mục lục đổi tên hàng loạt: chọn đúng bảng bằng
+     SheetIndex và kiểm tra thứ tự cột trong config.psd1.
 ========================================================================

@@ -3,6 +3,7 @@ $ConfigPath       = Join-Path $ScriptDir "config.psd1"
 $BatchScriptPath  = (Join-Path $ScriptDir "BatchRename.ps1") -replace '\\', '\\'
 $RollbackScript   = (Join-Path $ScriptDir "RollbackRename.ps1") -replace '\\', '\\'
 $SingleScriptPath = (Join-Path $ScriptDir "SingleRename.ps1") -replace '\\', '\\'
+$WordScriptPath   = (Join-Path $ScriptDir "WordToExcel.ps1") -replace '\\', '\\'
 $TempRegPath      = Join-Path $ScriptDir "InstallAllMenus_Win7.reg"
 
 # Dùng đường dẫn đầy đủ của PowerShell (thoát ký tự \ thành \\ cho chuẩn file .reg)
@@ -53,7 +54,20 @@ $RegLines = @(
     "[HKEY_CURRENT_USER\Software\Classes\*\shell\BatchRenameRollback\command]",
     "@=`"\`"$PsExe\`" -NoExit -NoProfile -ExecutionPolicy Bypass -File \`"$RollbackScript\`" -CsvPath \`"%1\`"`"",
     "",
-    "; 3. SUBMENU DOI TEN 1 FILE VAN BAN",
+    "; 3. MENU CHUYEN BANG WORD SANG EXCEL",
+    "[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.docx\shell\WordTableToExcel]",
+    "@=`"Chuyển bảng sang Excel`"",
+    "`"Icon`"=`"$PsExe,0`"",
+    "[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.docx\shell\WordTableToExcel\command]",
+    "@=`"\`"$PsExe\`" -NoProfile -ExecutionPolicy Bypass -File \`"$WordScriptPath\`" -WordPath \`"%1\`"`"",
+    "",
+    "[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.docm\shell\WordTableToExcel]",
+    "@=`"Chuyển bảng sang Excel`"",
+    "`"Icon`"=`"$PsExe,0`"",
+    "[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.docm\shell\WordTableToExcel\command]",
+    "@=`"\`"$PsExe\`" -NoProfile -ExecutionPolicy Bypass -File \`"$WordScriptPath\`" -WordPath \`"%1\`"`"",
+    "",
+    "; 4. SUBMENU DOI TEN 1 FILE VAN BAN",
     "[-HKEY_CURRENT_USER\Software\Classes\*\shell\SingleDocRename]",
     "[HKEY_CURRENT_USER\Software\Classes\*\shell\SingleDocRename]",
     "`"MUIVerb`"=`"Đổi tên văn bản`"",

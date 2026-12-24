@@ -14,7 +14,7 @@ echo.
 
 :: 1. Kiem tra cac file bat buoc
 set "MISSING=0"
-for %%F in (UpdateMenu.ps1 BatchRename.ps1 RollbackRename.ps1 SingleRename.ps1 config.psd1) do (
+for %%F in (UpdateMenu.ps1 BatchRename.ps1 RollbackRename.ps1 SingleRename.ps1 WordToExcel.ps1 config.psd1) do (
     if not exist "%SCRIPT_DIR%\%%F" (
         echo [LOI] Thieu file thanh phan: %%F
         set "MISSING=1"
