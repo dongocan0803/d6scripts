@@ -69,6 +69,9 @@
        trong ô được thay bằng dấu cách.
      + Mỗi bảng thành một Sheet: Bang01, Bang02... theo thứ tự trong Word.
      + Số thứ tự đánh tự động trong Word được giữ lại. Ô gộp vẫn là ô gộp.
+     + Cột C là cột trống "Loại VB" được thêm vào để tự điền (CV, KH...),
+       các cột của Word từ cột thứ 3 dời sang phải. Bảng dưới 3 cột hoặc
+       đã có sẵn "Loại VB" ở cột C thì giữ nguyên.
      + Toàn bộ ô để định dạng Text, ngày tháng không bị đổi thành số.
    - File .doc đời cũ: mở bằng Word, Save As sang .docx rồi chạy lại.
    - Nếu dùng file này làm mục lục đổi tên hàng loạt: chọn đúng bảng bằng

@@ -3,6 +3,7 @@
     Chuyển các bảng trong file Word (.docx / .docm) sang Excel (.xlsx), mỗi ô Word nằm gọn trong một ô Excel.
     - Dấu Enter, Shift+Enter và Tab trong ô được thay bằng một dấu cách.
     - Mỗi bảng Word thành một Sheet (Bang01, Bang02...), giữ nguyên các ô gộp.
+    - Chèn thêm cột trống "Loại VB" ở cột C để người dùng tự điền.
     - Không cần cài Word/Excel, chạy từ Windows 7 (PS 2.0 / .NET 3.5) đến Windows 10/11.
 #>
 
@@ -25,6 +26,10 @@ $Script:EnableDebugLog = $true
 $WNs = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 $RelNs = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 $SheetNs = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+
+# Cột trống chèn thêm vào mỗi bảng (đếm từ 1: 3 = cột C)
+$BlankColumn = 3
+$BlankColumnTitle = "Loại VB"
 
 function Write-Log {
     param (
@@ -391,6 +396,52 @@ function Read-WordTable {
     return @{ RowCount = $Rows.Count; ColCount = $ColCount; Widths = $Widths; Cells = $Cells; Merges = $Merges }
 }
 
+# Chèn cột trống vào bảng đã đọc; các cột từ vị trí đó trở đi dời sang phải.
+# Trả về $true nếu có chèn.
+function Add-BlankColumn {
+    param ($Table, [int]$Position, [string]$Title)
+
+    # Bảng ít cột hơn vị trí chèn thường là bảng trình bày (quốc hiệu, chữ ký), không phải mục lục
+    if ($Table.ColCount -lt $Position) { return $false }
+
+    $Index = $Position - 1
+    foreach ($C in $Table.Cells) {
+        if ($C.Row -eq 0 -and $C.Col -eq $Index -and $C.Text -eq $Title) { return $false }
+    }
+
+    foreach ($C in $Table.Cells) {
+        if ($C.Col -ge $Index) { $C.Col += 1 }
+    }
+
+    # Ô gộp ngang vắt qua vị trí chèn thì nới rộng thêm một cột
+    $Covered = @{}
+    foreach ($M in $Table.Merges) {
+        if ($M.Col -ge $Index) {
+            $M.Col += 1
+        }
+        elseif (($M.Col + $M.ColSpan) -gt $Index) {
+            $M.ColSpan += 1
+            for ($r = $M.Row; $r -lt ($M.Row + $M.RowSpan); $r++) { $Covered[$r] = $true }
+        }
+    }
+
+    $NewWidths = @()
+    for ($i = 0; $i -lt $Table.Widths.Count; $i++) {
+        if ($i -eq $Index) { $NewWidths += 1100 }
+        $NewWidths += $Table.Widths[$i]
+    }
+    $Table.Widths = $NewWidths
+    $Table.ColCount += 1
+
+    # Tiêu đề nằm ở dòng 1; nếu dòng 1 là tên bảng gộp ngang thì xuống dòng kế tiếp
+    $TitleRow = 0
+    while ($Covered.ContainsKey($TitleRow)) { $TitleRow++ }
+    if ($TitleRow -lt $Table.RowCount) {
+        [void]$Table.Cells.Add(@{ Row = $TitleRow; Col = $Index; Text = $Title })
+    }
+    return $true
+}
+
 function Read-WordTables {
     param ([string]$FilePath)
 
@@ -608,7 +659,8 @@ try {
     if ($Tables.Count -eq 0) { throw "File Word khong co bang nao." }
 
     for ($i = 0; $i -lt $Tables.Count; $i++) {
-        Write-Log -Level "INFO" -Message "Bang $($i + 1) -> Sheet 'Bang$(($i + 1).ToString('00'))': $($Tables[$i].RowCount) dong x $($Tables[$i].ColCount) cot"
+        $Note = if (Add-BlankColumn -Table $Tables[$i] -Position $BlankColumn -Title $BlankColumnTitle) { " (da them cot trong 'Loai VB')" } else { "" }
+        Write-Log -Level "INFO" -Message "Bang $($i + 1) -> Sheet 'Bang$(($i + 1).ToString('00'))': $($Tables[$i].RowCount) dong x $($Tables[$i].ColCount) cot$Note"
     }
 
     # Không ghi đè file Excel đã có
