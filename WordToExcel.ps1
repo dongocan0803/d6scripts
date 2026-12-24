@@ -467,7 +467,11 @@ function Get-SheetXml {
         # 105 twips tương đương bề rộng một ký tự trong Excel
         $Twips = if ($c -lt $Table.Widths.Count) { $Table.Widths[$c] } else { 1000 }
         $Width = [int][Math]::Max(6, [Math]::Min(80, $Twips / 105))
-        [void]$Sb.Append("<col min=`"$($c + 1)`" max=`"$($c + 1)`" width=`"$Width`" customWidth=`"1`"/>")
+        [void]$Sb.Append("<col min=`"$($c + 1)`" max=`"$($c + 1)`" width=`"$Width`" style=`"3`" customWidth=`"1`"/>")
+    }
+    # Các cột còn lại của Sheet (tới XFD) cũng để Text, gõ thêm ngày tháng không bị đổi thành số
+    if ($Table.ColCount -lt 16384) {
+        [void]$Sb.Append("<col min=`"$($Table.ColCount + 1)`" max=`"16384`" width=`"9`" style=`"3`"/>")
     }
     [void]$Sb.Append("</cols><sheetData>")
 
@@ -480,10 +484,6 @@ function Get-SheetXml {
             if ($Text -eq "") {
                 [void]$Sb.Append("<c r=`"$Ref`" s=`"1`"/>")
             }
-            elseif ($Text -match '^(0|[1-9][0-9]{0,8})$') {
-                # Chỉ số nguyên thường mới ghi dạng số; "05", ngày tháng, số công văn giữ nguyên dạng chữ
-                [void]$Sb.Append("<c r=`"$Ref`" s=`"2`"><v>$Text</v></c>")
-            }
             else {
                 if ($Text.Length -gt 32767) {
                     Write-Log -Level "WARN" -Message "O ${Ref}: noi dung dai $($Text.Length) ky tu, cat con 32767 (gioi han cua Excel)."
@@ -493,7 +493,9 @@ function Get-SheetXml {
                     $StringIndex.Add($Text, $StringList.Count)
                     [void]$StringList.Add($Text)
                 }
-                [void]$Sb.Append("<c r=`"$Ref`" s=`"1`" t=`"s`"><v>$($StringIndex[$Text])</v></c>")
+                # Mọi ô đều ghi dạng chữ; số nguyên (STT) chỉ khác ở chỗ căn giữa
+                $Style = if ($Text -match '^[0-9]+$') { 2 } else { 1 }
+                [void]$Sb.Append("<c r=`"$Ref`" s=`"$Style`" t=`"s`"><v>$($StringIndex[$Text])</v></c>")
             }
         }
         [void]$Sb.Append("</row>")
@@ -511,6 +513,9 @@ function Get-SheetXml {
     if ($MergeRefs.Count -gt 0) {
         [void]$Sb.Append("<mergeCells count=`"$($MergeRefs.Count)`">$($MergeRefs -join '')</mergeCells>")
     }
+    # Tắt tam giác xanh "Number Stored as Text" vì đây là chủ ý
+    $LastRef = (Convert-NumberToExcelColumn $Table.ColCount) + $Table.RowCount
+    [void]$Sb.Append("<ignoredErrors><ignoredError sqref=`"A1:$LastRef`" numberStoredAsText=`"1`"/></ignoredErrors>")
     [void]$Sb.Append("</worksheet>")
     return $Sb.ToString()
 }
@@ -548,7 +553,7 @@ function Write-Xlsx {
         [void](Add-XmlPart $Package "/xl/sharedStrings.xml" "$MainType.sharedStrings+xml" $Sst.ToString())
         Add-Relationship $Workbook "sharedStrings.xml" "sharedStrings" "rId$($Tables.Count + 1)"
 
-        # Kiểu 1: chữ (Text, tự xuống dòng theo bề rộng cột), kiểu 2: số nguyên; cả hai có viền
+        # Cả 3 kiểu đều là Text (numFmtId 49). Kiểu 1: ô bảng, kiểu 2: ô bảng chỉ có số (căn giữa), kiểu 3: ô ngoài bảng (không viền)
         $Side = "style=`"thin`"><color auto=`"1`"/>"
         $Styles = "<styleSheet xmlns=`"$SheetNs`">" +
             "<fonts count=`"1`"><font><sz val=`"12`"/><name val=`"Times New Roman`"/><family val=`"1`"/></font></fonts>" +
@@ -556,9 +561,10 @@ function Write-Xlsx {
             "<borders count=`"2`"><border><left/><right/><top/><bottom/><diagonal/></border>" +
             "<border><left $Side</left><right $Side</right><top $Side</top><bottom $Side</bottom><diagonal/></border></borders>" +
             "<cellStyleXfs count=`"1`"><xf numFmtId=`"0`" fontId=`"0`" fillId=`"0`" borderId=`"0`"/></cellStyleXfs>" +
-            "<cellXfs count=`"3`"><xf numFmtId=`"0`" fontId=`"0`" fillId=`"0`" borderId=`"0`" xfId=`"0`"/>" +
+            "<cellXfs count=`"4`"><xf numFmtId=`"0`" fontId=`"0`" fillId=`"0`" borderId=`"0`" xfId=`"0`"/>" +
             "<xf numFmtId=`"49`" fontId=`"0`" fillId=`"0`" borderId=`"1`" xfId=`"0`" applyNumberFormat=`"1`" applyBorder=`"1`" applyAlignment=`"1`"><alignment vertical=`"center`" wrapText=`"1`"/></xf>" +
-            "<xf numFmtId=`"0`" fontId=`"0`" fillId=`"0`" borderId=`"1`" xfId=`"0`" applyBorder=`"1`" applyAlignment=`"1`"><alignment horizontal=`"center`" vertical=`"center`"/></xf></cellXfs>" +
+            "<xf numFmtId=`"49`" fontId=`"0`" fillId=`"0`" borderId=`"1`" xfId=`"0`" applyNumberFormat=`"1`" applyBorder=`"1`" applyAlignment=`"1`"><alignment horizontal=`"center`" vertical=`"center`"/></xf>" +
+            "<xf numFmtId=`"49`" fontId=`"0`" fillId=`"0`" borderId=`"0`" xfId=`"0`" applyNumberFormat=`"1`"/></cellXfs>" +
             "<cellStyles count=`"1`"><cellStyle name=`"Normal`" xfId=`"0`" builtinId=`"0`"/></cellStyles>" +
             "</styleSheet>"
         [void](Add-XmlPart $Package "/xl/styles.xml" "$MainType.styles+xml" $Styles)
