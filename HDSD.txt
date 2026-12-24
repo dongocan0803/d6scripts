@@ -69,6 +69,7 @@
        trong ô được thay bằng dấu cách.
      + Mỗi bảng thành một Sheet: Bang01, Bang02... theo thứ tự trong Word.
      + Số thứ tự đánh tự động trong Word được giữ lại. Ô gộp vẫn là ô gộp.
+     + Toàn bộ ô để định dạng Text, ngày tháng không bị đổi thành số.
    - File .doc đời cũ: mở bằng Word, Save As sang .docx rồi chạy lại.
    - Nếu dùng file này làm mục lục đổi tên hàng loạt: chọn đúng bảng bằng
      SheetIndex và kiểm tra thứ tự cột trong config.psd1.
